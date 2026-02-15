@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Conflict Translator",
+  "version": "1.0.0",
+  "description": "AI-медиатор коммуникаций: анализ диалогов, детекция эмоций, генерация ответов",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://api-inference.huggingface.co/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "contentScript.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "ui/panel.html"
+  },
+  "action": {
+    "default_title": "Conflict Translator — Открыть медиатор"
+  }
+}

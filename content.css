@@ -1,0 +1,4 @@
+/* Content script styles (minimal) */
+[data-conflict-translator] {
+  font-family: inherit;
+}
