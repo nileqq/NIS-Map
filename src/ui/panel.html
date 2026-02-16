@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Conflict Translator — Медиатор</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Conflict Translator</h1>
+    <p class="subtitle">ИИ-медиатор коммуникаций</p>
+    <details class="settings">
+      <summary>⚙️ AI ключ (Groq / Hugging Face)</summary>
+      <p class="hint">Groq (приоритет) — console.groq.com, HF — huggingface.co/settings/tokens. Без ключа — шаблоны.</p>
+      <label>Groq API key:</label>
+      <input id="groqKeyInput" type="password" placeholder="gsk_..." autocomplete="off" />
+      <label>Hugging Face token:</label>
+      <input id="hfKeyInput" type="password" placeholder="hf_..." autocomplete="off" />
+      <button id="btnSaveKey" class="btn btn-small">Сохранить</button>
+    </details>
+  </header>
+
+  <main class="main">
+    <section class="section">
+      <h2>1. Сказано</h2>
+      <div id="said" class="said-box">—</div>
+      <p class="hint">Загрузите чат на web.whatsapp.com и нажмите «Обновить»</p>
+      <div id="draftBox" class="draft-box" style="display:none">
+        <span class="draft-label">Черновик (в поле ввода):</span>
+        <span id="draftText" class="draft-text"></span>
+      </div>
+      <button id="btnRefresh" class="btn btn-primary">Обновить сообщения</button>
+    </section>
+
+    <section class="section">
+      <h2>2. Выявленная эмоция</h2>
+      <div id="emotion" class="emotion-box">—</div>
+    </section>
+
+    <section class="section">
+      <h2>3. Скрытый смысл / потребность</h2>
+      <div id="hiddenNeed" class="need-box">—</div>
+    </section>
+
+    <section class="section">
+      <h2>4. Рекомендация + 3 ответа <span id="providerNote" class="provider-note" style="display:none"></span></h2>
+      <div class="alternatives">
+        <div class="alt-card" data-type="empathetic">
+          <h3>Эмпатичный</h3>
+          <p id="altEmpathetic" class="alt-text">—</p>
+          <div class="alt-meta"></div>
+          <button class="btn btn-small" data-insert="empathetic">Вставить в WhatsApp</button>
+        </div>
+        <div class="alt-card" data-type="rational">
+          <h3>Рациональный</h3>
+          <p id="altRational" class="alt-text">—</p>
+          <div class="alt-meta"></div>
+          <button class="btn btn-small" data-insert="rational">Вставить в WhatsApp</button>
+        </div>
+        <div class="alt-card" data-type="socratic">
+          <h3>Сократовский</h3>
+          <p id="altSocratic" class="alt-text">—</p>
+          <div class="alt-meta"></div>
+          <button class="btn btn-small" data-insert="socratic">Вставить в WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section escalation-section">
+      <h2>Прогноз эскалации</h2>
+      <div id="escalation" class="escalation-box">
+        <span id="conflictScore">—</span>
+        <span id="riskLabel" class="risk">—</span>
+        <p id="forecast" class="forecast">—</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <button id="btnAnalyze" class="btn btn-analyze">Анализировать</button>
+  </footer>
+
+  <script src="panel.js" type="module"></script>
+</body>
+</html>
